@@ -1,68 +1,68 @@
 # AI Voice Assistant
 
-An AI-powered voice assistant built using Python that allows users to ask questions through voice and receive intelligent responses in both text and audio format.
+A Python and Streamlit application by Mansoora J that turns spoken or written questions into AI-generated text and optional spoken answers. It supports microphone recording, audio uploads, typed questions, conversation context, playback, downloadable MP3 responses, and English, Tamil, or Hindi answers.
 
-## Project Overview
+## Architecture
 
-This project demonstrates an end-to-end voice AI pipeline that combines Speech-to-Text, Natural Language Processing, Large Language Model response generation, and Text-to-Speech.
+```mermaid
+flowchart LR
+    A[Microphone or uploaded audio] --> B[Whisper Large v3 Turbo via Groq]
+    B --> C[Question text]
+    X[Typed question] --> C
+    C --> D[Groq LLM]
+    D --> E[Text response]
+    E --> F[gTTS]
+    F --> G[Audio playback and download]
+```
 
-The application allows a user to:
+## Run locally
 
-- Record a question using a microphone
-- Convert speech into text using Whisper
-- Generate an AI response using a Groq-hosted Large Language Model
-- Convert the AI response into speech using gTTS
-- Play the voice response inside the application
+1. Create a Groq API key at <https://console.groq.com/keys>. Keep the key private.
+2. Create and activate a Python virtual environment.
+3. Install dependencies:
 
-## How It Works
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-Voice Input
-↓
-Speech-to-Text using Whisper
-↓
-AI Response using LLM
-↓
-Text-to-Speech using gTTS
-↓
-Spoken Response
+4. Copy `.env.example` to `.env` and set `GROQ_API_KEY`, or enter your key in the application's password input.
+5. Start the application:
 
-## Technologies Used
+   ```bash
+   streamlit run app.py
+   ```
 
-- Python
-- Streamlit
-- Groq
-- Whisper
-- Large Language Model
-- gTTS
-- python-dotenv
-- VS Code
-- GitHub
+## Deploy to Streamlit Community Cloud
 
-## Features
+1. Sign in to <https://share.streamlit.io/> with your GitHub-connected account.
+2. Create an app from this repository, branch `main`, entry point `app.py`.
+3. Deploy. Without a configured key, visitors can open the app and enter their own Groq API key privately.
+4. To enable a shared demo for visitors, set these values in **Advanced settings → Secrets** (or in the deployed app's settings):
 
-- Voice-based user interaction
-- Speech-to-Text transcription
-- AI-powered response generation
-- Text-to-Speech output
-- Simple web-based interface
-- Basic input validation
-- API error handling
+   ```toml
+   GROQ_API_KEY = "YOUR_PRIVATE_KEY"
+   GROQ_CHAT_MODEL = "openai/gpt-oss-20b"
+   PUBLIC_DEMO_REQUESTS_PER_HOUR = "20"
+   ```
 
-## Project Structure
+   Never commit `.env` or a secrets file. A public, shared key allows visitors to consume your provider usage. The app limits shared requests in each server process; also configure appropriate quotas or spend limits in Groq. Provider usage charges and quotas depend on your Groq account. The owner can remove the shared secret at any time, leaving the visitor-key option available.
 
-```text
-ai-voice-assistant/
-│
-├── app.py
-├── requirements.txt
-├── .env.example
-├── .gitignore
-├── README.md
-│
-├── screenshots/
-│   ├── voice_input.png
-│   ├── voice_response.png
-│   └── project_workflow.png
-│
-└── docs/
-    └── project_report.pdf
+## Technologies
+
+- Python, Streamlit and Groq SDK
+- Whisper Large v3 Turbo speech-to-text
+- Groq-hosted LLM (configurable; defaults to `openai/gpt-oss-20b`)
+- gTTS text-to-speech
+- dotenv for local configuration
+
+## Project structure
+
+- `app.py` — web application and conversation UI
+- `assistant_core.py` — validation, service calls, error handling and shared-demo request limits
+- `requirements.txt` — Python dependencies
+- `.env.example` — safe configuration template
+- `test_core.py` — offline tests using mocked API responses
+
+## Testing and limitations
+
+Run `python -m unittest test_core.py` for offline tests. A real end-to-end test requires a valid Groq key, network connectivity to Groq and the gTTS service, and browser microphone permission. Audio from the shared demo is limited to WAV or microphone recordings up to two minutes. A failed voice conversion retains the generated text and allows retrying speech without repeating AI generation. The app does not store conversation history permanently. Audio/question content is processed by Groq; generated text is passed to gTTS when audio is enabled. Do not submit sensitive data.
