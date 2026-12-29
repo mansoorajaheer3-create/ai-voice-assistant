@@ -1,5 +1,7 @@
 # AI Voice Assistant
 
+**Live application:** [Open AI Voice Assistant](https://mansoora-ai-voice-assistant.streamlit.app/)
+
 A Python and Streamlit application by Mansoora J that turns spoken or written questions into AI-generated text and optional spoken answers. It supports microphone recording, audio uploads, typed questions, conversation context, playback, downloadable MP3 responses, and English, Tamil, or Hindi answers.
 
 ## Architecture
