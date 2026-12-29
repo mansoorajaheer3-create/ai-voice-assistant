@@ -28,9 +28,8 @@ def setting(name: str, default: str = "") -> str:
 
 st.markdown("""
 <style>
-    .stApp { background: #f5f7fb; }
-    [data-testid="stSidebar"] { background: #122637; color: #eff6fb; }
-    [data-testid="stSidebar"] :is(h1,h2,h3,p,label,span,small) { color: #eff6fb; }
+    .stApp { background: #f5f7fb; color: #122637; }
+    [data-testid="stSidebar"] { background: #e9eff5; color: #122637; }
     [data-testid="stSidebar"] input { color: #102435; }
     .block-container { max-width: 1060px; padding-top: 2.65rem; padding-bottom: 2.5rem; }
     .project-header { padding: 1.55rem 1.8rem; border-radius: 17px; margin-bottom: 1.3rem;
@@ -39,8 +38,8 @@ st.markdown("""
     .project-header p { color: #cde9ec; margin: .55rem 0 0; font-size: 1.02rem; }
     [data-testid="stChatMessage"] { background: white; border: 1px solid #e6ebf0;
       border-radius: 14px; margin-bottom: .55rem; padding: .9rem; }
-    [data-testid="stButton"] button[kind="primary"] { background: #0f737c; border-color: #0f737c; }
-    [data-testid="stButton"] button[kind="primary"]:hover { background: #0b5964; border-color: #0b5964; }
+    [data-testid="stButton"] button[kind="primary"]:not(:disabled) { background: #0f737c; border-color: #0f737c; color: white; }
+    [data-testid="stButton"] button[kind="primary"]:not(:disabled):hover { background: #0b5964; border-color: #0b5964; color: white; }
 </style>
 <div class="project-header"><h1>AI Voice Assistant</h1>
 <p>Ask naturally. Get intelligent answers in text and speech.</p></div>
